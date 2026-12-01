@@ -1,0 +1,26 @@
+{
+  "pricingModel": "PAY_PER_EVENT",
+  "currency": "USD",
+  "events": {
+    "apify-actor-start": {
+      "eventTitle": "Actor start",
+      "eventDescription": "Minimal startup fee charged once when the Actor run begins.",
+      "eventPriceUsd": 0.0001
+    },
+    "domain-enriched": {
+      "eventTitle": "Domain enriched (Tech Stack + Contacts + Socials + Signals)",
+      "eventDescription": "Charged per successfully enriched domain (HTTP 2xx/3xx or valid DNS data). Unreachable domains with zero data are never charged.",
+      "eventPriceUsd": 0.025
+    },
+    "deep-contact-page": {
+      "eventTitle": "Deep subpage crawled (/contact, /about, /pricing, /careers)",
+      "eventDescription": "Charged per additional high-signal subpage crawled when maxSubpagesPerDomain > 0.",
+      "eventPriceUsd": 0.005
+    },
+    "dns-ssl-security-check": {
+      "eventTitle": "DNS/MX/SPF/DMARC & SSL infrastructure check",
+      "eventDescription": "Charged per domain when includeDnsAndSsl is enabled (email provider, TXT SaaS verification, TLS expiry).",
+      "eventPriceUsd": 0.005
+    }
+  }
+}

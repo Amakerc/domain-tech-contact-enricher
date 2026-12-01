@@ -1,0 +1,13 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Website Tech Stack, Emails & Contacts Enricher Output",
+  "description": "Structured B2B domain intelligence dataset containing detected tech stacks, public business emails, social profiles, DNS/MX/SPF/DMARC & SSL infrastructure signals, buying triggers, and AI readiness teaser flags.",
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Enriched Domains Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

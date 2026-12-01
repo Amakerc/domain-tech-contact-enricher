@@ -1,0 +1,70 @@
+{
+  "actorSpecification": 1,
+  "name": "domain-tech-contact-enricher",
+  "title": "Website Tech Stack, Emails & Contacts Enricher (BuiltWith Alt)",
+  "description": "Fast, no-proxy B2B domain intelligence & BuiltWith alternative: detect 100+ modern tech stacks (CMS, AI, SaaS, MoR payments), extract verified public business emails & social profiles, inspect DNS/MX/SPF/DMARC & SSL health, and spot pricing/hiring/GEO signals in 2s per domain.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "python-start"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "./Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "Enriched B2B Domain Intelligence Results",
+      "fields": {
+        "schemaVersion": 1,
+        "type": "object",
+        "properties": {
+          "domain": { "type": "string", "title": "Domain" },
+          "url": { "type": "string", "title": "URL" },
+          "status": { "type": "string", "title": "Status" },
+          "httpStatus": { "type": "integer", "title": "HTTP Status" },
+          "responseTimeMs": { "type": "integer", "title": "Response Time (ms)" },
+          "company": { "type": "object", "title": "Company Metadata" },
+          "techStack": { "type": "object", "title": "Detected Tech Stack" },
+          "contacts": { "type": "object", "title": "Public Emails & Contacts" },
+          "socials": { "type": "object", "title": "Social Profiles" },
+          "infrastructure": { "type": "object", "title": "DNS, Email Provider & SSL" },
+          "buyingSignals": { "type": "object", "title": "Pricing, Hiring & Buying Signals" },
+          "aiReadinessTeaser": { "type": "object", "title": "AI Search Readiness Teaser" },
+          "subpagesCrawled": { "type": "array", "title": "Subpages Crawled" },
+          "error": { "type": ["string", "null"], "title": "Error" }
+        }
+      },
+      "views": {
+        "overview": {
+          "title": "Domain Enrichment Overview",
+          "transformation": {
+            "fields": [
+              "domain",
+              "url",
+              "status",
+              "httpStatus",
+              "responseTimeMs",
+              "company",
+              "techStack",
+              "contacts",
+              "socials",
+              "infrastructure",
+              "buyingSignals",
+              "aiReadinessTeaser"
+            ]
+          },
+          "display": {
+            "component": "table",
+            "properties": {
+              "domain": { "label": "Domain", "format": "text" },
+              "status": { "label": "Status", "format": "text" },
+              "httpStatus": { "label": "HTTP", "format": "number" },
+              "responseTimeMs": { "label": "TTFB (ms)", "format": "number" },
+              "url": { "label": "URL", "format": "link" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

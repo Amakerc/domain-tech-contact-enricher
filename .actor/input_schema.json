@@ -1,0 +1,65 @@
+{
+  "title": "Website Tech Stack, Emails & Contacts Enricher Input",
+  "description": "Enrich company domains with 100+ tech stack signatures (CMS, SaaS, AI, MoR payments), verified public business emails, social profiles, DNS/MX/SPF/DMARC email provider signals, SSL health, and B2B buying triggers — zero proxy required.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "domains": {
+      "title": "Target Domains or URLs",
+      "type": "array",
+      "description": "List of company domains or URLs to enrich (e.g. stripe.com, https://polar.sh). Supports up to 1,000 domains per run.",
+      "editor": "stringList",
+      "prefill": [
+        "polar.sh",
+        "apify.com",
+        "hengfudev.xyz"
+      ],
+      "default": [
+        "polar.sh",
+        "apify.com",
+        "hengfudev.xyz"
+      ],
+      "minItems": 1,
+      "maxItems": 1000
+    },
+    "maxSubpagesPerDomain": {
+      "title": "Max Contact/About/Pricing Subpages per Domain",
+      "type": "integer",
+      "description": "0 = homepage only ($0.025/domain). Set 1-5 to automatically crawl discovered /contact, /about, /pricing, and /careers pages for deeper emails & buying signals (+$0.005/subpage).",
+      "default": 2,
+      "minimum": 0,
+      "maximum": 5
+    },
+    "includeDnsAndSsl": {
+      "title": "Include DNS/MX/SPF/DMARC & SSL Check",
+      "type": "boolean",
+      "description": "Query Cloudflare DNS-over-HTTPS (MX email provider, SPF/DMARC, TXT SaaS verifications) and TLS certificate expiry (+$0.005/domain).",
+      "default": true
+    },
+    "includeAiReadinessTeaser": {
+      "title": "Check llms.txt & JSON-LD Teaser Flag",
+      "type": "boolean",
+      "description": "Perform a lightweight check for /llms.txt and Schema.org JSON-LD presence to spot GEO outreach opportunities (included at no extra cost).",
+      "default": true
+    },
+    "maxConcurrency": {
+      "title": "Max Concurrent Domains",
+      "type": "integer",
+      "description": "Number of domains enriched in parallel.",
+      "default": 8,
+      "minimum": 1,
+      "maximum": 25
+    },
+    "timeoutSecs": {
+      "title": "HTTP Request Timeout (Seconds)",
+      "type": "integer",
+      "description": "Per-request timeout in seconds.",
+      "default": 12,
+      "minimum": 5,
+      "maximum": 40
+    }
+  },
+  "required": [
+    "domains"
+  ]
+}
